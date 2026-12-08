@@ -5,14 +5,15 @@ A phone friendly classroom guessing game. Students submit a student number and g
 ## One time setup
 
 1. Create a free Supabase project for the class.
-2. In Supabase, open **SQL Editor**, paste and run [supabase/schema.sql](supabase/schema.sql). If the database was already set up, run the updated script again to add the previous average display and its public summary function.
+2. In Supabase, open **SQL Editor**, paste and run [supabase/schema.sql](supabase/schema.sql). If the database was already set up, run the updated script again to add the name fields and previous average display, and restrict instructor access to the designated account.
 3. In **Authentication → Users**, create the instructor account. Keep public sign ups disabled.
-4. In **Project Settings → API**, copy the Project URL and the public anon key.
-5. Edit the two constants near the bottom of [index.html](index.html), replacing `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
-6. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. The included workflow will publish the site from the main branch.
-7. Wait for the Pages workflow to finish. Share the published site address with students. Sign in through the Instructor tab, create a round, and leave it active while students submit.
+4. Copy the instructor account's UUID from **Authentication → Users**. In **SQL Editor**, run `insert into public.instructors (user_id) values ('AUTH_USER_UUID');` after replacing `AUTH_USER_UUID` with that UUID.
+5. In **Project Settings → API**, copy the Project URL and the public anon key.
+6. Edit the two constants near the bottom of [index.html](index.html), replacing `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
+7. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. The included workflow will publish the site from the main branch.
+8. Wait for the Pages workflow to finish. Share the published site address with students. Sign in through the Instructor tab, create a round, and leave it active while students submit.
 
-The anon key is intended for use in a public web page. The database policies restrict students to viewing active round names and submitting guesses. Students cannot read the submissions. Only an authenticated instructor can see results. Do not enable public account sign ups.
+The anon key is intended for use in a public web page. The database policies restrict students to viewing active round names and submitting guesses. Students cannot read submissions. Only the instructor UUID added to `public.instructors` can manage rounds or view results. Do not enable public account sign ups.
 
 ## In class
 
