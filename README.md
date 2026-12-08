@@ -5,7 +5,7 @@ A phone friendly classroom guessing game. Students submit a student number and g
 ## One time setup
 
 1. Create a free Supabase project for the class.
-2. In Supabase, open **SQL Editor**, paste and run [supabase/schema.sql](supabase/schema.sql).
+2. In Supabase, open **SQL Editor**, paste and run [supabase/schema.sql](supabase/schema.sql). If the database was already set up, run the updated script again to add the name fields and one submission per student ID per round rule.
 3. In **Authentication → Users**, create the instructor account. Keep public sign ups disabled.
 4. In **Project Settings → API**, copy the Project URL and the public anon key.
 5. Edit the two constants near the bottom of [index.html](index.html), replacing `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
@@ -16,10 +16,10 @@ The anon key is intended for use in a public web page. The database policies res
 
 ## In class
 
-Students choose the round, enter a student number and a numeric guess, then submit. A student can submit again for the same round to replace their earlier guess while the round is active. The instructor can close a round and switch between two results views. The public view shows only the round average, two thirds of the average, and the winning student number. The private instructor view also shows every guess, the winner's guess, and the distance from the target. The CSV includes the private details. Each round is analyzed independently.
+Students choose the round, enter their first name, last initial, student ID, and a numeric guess, then submit. Each student ID can be used once per round. The same ID can be used in later rounds. The instructor can close a round and switch between two results views. The public view shows the round average, two thirds of the average, and the winner's first name and last initial. The private instructor view also shows student IDs, every guess, and the distance from the target. The CSV includes the private details. Each round is analyzed independently.
 
-The winning target is two thirds of the mean of the submitted guesses. If multiple guesses are equally close, all tied student numbers are shown.
+The winning target is two thirds of the mean of the submitted guesses. If multiple guesses are equally close, all tied students are shown.
 
 ## Data
 
-Each submission stores the round, student number, guess, and submission time in your Supabase project. This is a classroom activity tool, not an official gradebook. Remove test submissions or delete the project when you no longer need the data.
+Each submission stores the round, first name, last initial, student ID, guess, and submission time in your Supabase project. Older submissions made before the name fields were added may have blank names. This is a classroom activity tool, not an official gradebook. Remove test submissions or delete the project when you no longer need the data.
