@@ -31,16 +31,7 @@ on public.rounds for all to authenticated
 using (true) with check (true);
 
 drop policy if exists "Students can submit to active rounds" on public.submissions;
-create policy "Students can submit to active rounds"
-on public.submissions for insert to anon
-with check (exists (select 1 from public.rounds r where r.id = round_id and r.active = true));
-
 drop policy if exists "Students can update their guess in active rounds" on public.submissions;
-create policy "Students can update their guess in active rounds"
-on public.submissions for update to anon
-using (exists (select 1 from public.rounds r where r.id = round_id and r.active = true))
-with check (exists (select 1 from public.rounds r where r.id = round_id and r.active = true));
-
 drop policy if exists "Instructor can view and manage submissions" on public.submissions;
 create policy "Instructor can view and manage submissions"
 on public.submissions for all to authenticated
@@ -48,9 +39,37 @@ using (true) with check (true);
 
 grant select on public.rounds to anon, authenticated;
 grant insert, update, delete on public.rounds to authenticated;
-grant insert, update on public.submissions to anon;
 grant select, insert, update, delete on public.submissions to authenticated;
 
+create or replace function public.submit_guess(p_round_id uuid, p_student_number text, p_guess numeric)
+returns boolean
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if length(trim(coalesce(p_student_number, ''))) not between 1 and 30 then
+    raise exception 'Enter a student number between 1 and 30 characters.';
+  end if;
+  if p_guess is null then
+    raise exception 'Enter a numeric guess.';
+  end if;
+  if not exists (select 1 from public.rounds where id = p_round_id and active = true) then
+    raise exception 'This round is closed or unavailable.';
+  end if;
+
+  insert into public.submissions (round_id, student_number, guess)
+  values (p_round_id, trim(p_student_number), p_guess)
+  on conflict (round_id, student_number)
+  do update set guess = excluded.guess, created_at = now();
+
+  return true;
+end;
+$$;
+
+revoke all on function public.submit_guess(uuid, text, numeric) from public;
+grant execute on function public.submit_guess(uuid, text, numeric) to anon;
+
 -- Create the instructor user in Supabase Authentication before using the dashboard.
--- Keep public sign ups disabled. The public anon key is safe to use in this static app
--- because row level security limits anonymous access to active rounds and submissions.
+-- Keep public sign ups disabled. Students can submit guesses, but only the authenticated
+-- instructor can read the submissions table. The public anon key is safe to embed in the site.
