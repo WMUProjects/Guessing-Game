@@ -68,7 +68,7 @@ end;
 $$;
 
 revoke all on function public.submit_guess(uuid, text, numeric) from public;
-grant execute on function public.submit_guess(uuid, text, numeric) to anon;
+grant execute on function public.submit_guess(uuid, text, numeric) to anon, authenticated;
 
 -- Create the instructor user in Supabase Authentication before using the dashboard.
 -- Keep public sign ups disabled. Students can submit guesses, but only the authenticated
