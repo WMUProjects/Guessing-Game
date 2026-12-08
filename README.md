@@ -1,6 +1,6 @@
 # Guessing Game
 
-A small, phone friendly classroom guessing game. Students submit a student number and guess for a selected round. The instructor view calculates the mean, the two thirds target, the closest guess, and a downloadable CSV.
+A phone friendly classroom guessing game. Students submit a student number and guess for a selected round. The instructor results screen separates a limited public view from private instructor details.
 
 ## One time setup
 
@@ -16,7 +16,7 @@ The anon key is intended for use in a public web page. The database policies res
 
 ## In class
 
-Students choose the round, enter a student number and a numeric guess, then submit. A student can submit again for the same round to replace their earlier guess while the round is active. The instructor can close a round, review the results, and download a CSV. Each round is analyzed independently.
+Students choose the round, enter a student number and a numeric guess, then submit. A student can submit again for the same round to replace their earlier guess while the round is active. The instructor can close a round and switch between two results views. The public view shows only the round average, two thirds of the average, and the winning student number. The private instructor view also shows every guess, the winner's guess, and the distance from the target. The CSV includes the private details. Each round is analyzed independently.
 
 The winning target is two thirds of the mean of the submitted guesses. If multiple guesses are equally close, all tied student numbers are shown.
 
