@@ -1,0 +1,25 @@
+# Guessing Game
+
+A small, phone friendly classroom guessing game. Students submit a student number and guess for a selected round. The instructor view calculates the mean, the two thirds target, the closest guess, and a downloadable CSV.
+
+## One time setup
+
+1. Create a free Supabase project for the class.
+2. In Supabase, open **SQL Editor**, paste and run [supabase/schema.sql](supabase/schema.sql).
+3. In **Authentication → Users**, create the instructor account. Keep public sign ups disabled.
+4. In **Project Settings → API**, copy the Project URL and the public anon key.
+5. Edit the two constants near the bottom of [index.html](index.html), replacing `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_KEY`.
+6. In the repository, open **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. The included workflow will publish the site from the main branch.
+7. Wait for the Pages workflow to finish. Share the published site address with students. Sign in through the Instructor tab, create a round, and leave it active while students submit.
+
+The anon key is intended for use in a public web page. The database policies restrict students to viewing active round names and submitting guesses. Students cannot read the submissions. Only an authenticated instructor can see results. Do not enable public account sign ups.
+
+## In class
+
+Students choose the round, enter a student number and a numeric guess, then submit. A student can submit again for the same round to replace their earlier guess while the round is active. The instructor can close a round, review the results, and download a CSV. Each round is analyzed independently.
+
+The winning target is two thirds of the mean of the submitted guesses. If multiple guesses are equally close, all tied student numbers are shown.
+
+## Data
+
+Each submission stores the round, student number, guess, and submission time in your Supabase project. This is a classroom activity tool, not an official gradebook. Remove test submissions or delete the project when you no longer need the data.
